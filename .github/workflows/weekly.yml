@@ -1,0 +1,94 @@
+name: Weekly Journal and Pages
+on:
+  schedule:
+    # 매주 수요일 한국 시간 11시 15분입니다.
+    - cron: '15 2 * * 3'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+
+permissions:
+  contents: read
+concurrency:
+  group: studio-publication
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+      status: ${{ steps.sync.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - id: sync
+        name: 주간 자료 수집
+        continue-on-error: true
+        run: node scripts/sync.ts
+      - id: save
+        name: 검증한 자료 또는 수집 상태 보존
+        run: |
+          git add public/data
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update weekly Journal archive"
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: collect
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.collect.result == 'success' || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.collect.outputs.revision || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm test && pnpm build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: [collect, build]
+    if: always() && !cancelled() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      - name: 이전 정상 기록 배포 후 수집 실패 알림
+        if: needs.collect.outputs.status == 'failure'
+        run: |
+          echo "::error::이번 주 수집이 실패했거나 빈 목록입니다. 마지막 정상 자료를 유지했습니다."
+          exit 1

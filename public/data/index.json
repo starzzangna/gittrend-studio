@@ -1,0 +1,69 @@
+{
+  "revisions": [
+    {
+      "week": "2026-12-14",
+      "publishedAt": "2026-12-14T14:32:17.108Z",
+      "collectedAt": "2026-12-14T14:32:17.108Z",
+      "version": "691b0aceb439ce17",
+      "origin": "https://starzzangna.github.io/github-trend-journal/reports.json",
+      "readAt": "2026-12-17T09:36:48.740Z",
+      "count": 10,
+      "total": 65134
+    },
+    {
+      "week": "2026-12-07",
+      "publishedAt": "2026-12-07T08:36:30.787Z",
+      "collectedAt": "2026-12-07T08:36:30.787Z",
+      "version": "84223509e52c7145",
+      "origin": "https://raw.githubusercontent.com/starzzangna/github-trend-journal/2a9c11c6dd78c055cf2dce95558e8e5e52feb619/content/publication.json",
+      "readAt": "2026-12-17T09:37:16.455Z",
+      "count": 10,
+      "total": 51275
+    },
+    {
+      "week": "2026-11-30",
+      "publishedAt": "2026-11-30T08:43:50.584Z",
+      "collectedAt": "2026-11-30T08:43:50.584Z",
+      "version": "889acc792c7c2a3b",
+      "origin": "https://raw.githubusercontent.com/starzzangna/github-trend-journal/6b9efeee9d9ab92cf762e9e232e8a70761ba9f64/content/publication.json",
+      "readAt": "2026-12-17T09:37:16.446Z",
+      "count": 10,
+      "total": 19459
+    },
+    {
+      "week": "2026-11-23",
+      "publishedAt": "2026-11-23T07:53:44.288Z",
+      "collectedAt": "2026-11-23T07:53:44.288Z",
+      "version": "1aa50ee439de0eea",
+      "origin": "https://raw.githubusercontent.com/starzzangna/github-trend-journal/0c449a56b95da8fce14eb450a3be07dabe72143e/content/publication.json",
+      "readAt": "2026-12-17T09:37:16.432Z",
+      "count": 10,
+      "total": 30095
+    },
+    {
+      "week": "2026-11-16",
+      "publishedAt": "2026-11-16T06:48:39.424Z",
+      "collectedAt": "2026-11-16T06:48:39.424Z",
+      "version": "b92d8c8d23834602",
+      "origin": "https://raw.githubusercontent.com/starzzangna/github-trend-journal/3acf3dc71bbb5e748f7ccc800059892ae36f512d/content/publication.json",
+      "readAt": "2026-12-17T09:37:16.455Z",
+      "count": 10,
+      "total": 57475
+    },
+    {
+      "week": "2026-11-09",
+      "publishedAt": "2026-11-09T06:52:33.665Z",
+      "collectedAt": null,
+      "version": "96d14314a72ee33a",
+      "origin": "https://raw.githubusercontent.com/starzzangna/github-trend-journal/f897b6707fd4ededb74b23ba4a596a81e0e4b493/content/publication.json",
+      "readAt": "2026-12-17T09:37:16.457Z",
+      "count": 10,
+      "total": 68376
+    }
+  ],
+  "attempt": {
+    "week": "2026-12-14",
+    "readAt": "2026-12-17T09:52:10.581Z",
+    "status": "ok"
+  }
+}
