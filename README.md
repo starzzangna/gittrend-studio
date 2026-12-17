@@ -2,6 +2,8 @@
 
 [주간 트렌드 열기](https://starzzangna.github.io/gittrend-studio/) · [두 도구 비교 예시](https://starzzangna.github.io/gittrend-studio/?week=2026-12-14&v=691b0aceb439ce17&base=84223509e52c7145&pick=mksglu%2Fcontext-mode%2CRinDig%2Ficm-architect&compare=1) · [수집과 배포 실행 기록](https://github.com/starzzangna/gittrend-studio/actions/workflows/weekly.yml)
 
+**기술 글** · [공유한 비교표가 다음 주에도 같으려면 URL에 무엇을 남겨야 할까?](https://starzzangna.github.io/starzzangna/gittrend-studio/)
+
 GitHub 주간 인기 목록에서 개발 도구를 찾고, 설치 조건과 문서 근거를 확인한 뒤 같은 비교표를 팀에 공유할 수 있는 프론트엔드 개인 프로젝트입니다. React, TypeScript, Vite와 Node.js로 구현했습니다.
 
 ![GitTrend Studio의 주간 비교와 목록](docs/desktop.png)
